@@ -1,11 +1,12 @@
-уфк{
+{
   config,
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   # NVIDIA settings
-  services.xserver.videoDrivers = ["nvidia"];
+  services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.graphics = {
     enable = true;
@@ -37,5 +38,5 @@
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
   };
 
-  xdg.portal.config.niri."org.freedesktop.impl.portal.RemoteDesktop" = lib.mkForce ["gnome"];
+  xdg.portal.config.niri."org.freedesktop.impl.portal.RemoteDesktop" = lib.mkForce [ "gnome" ];
 }

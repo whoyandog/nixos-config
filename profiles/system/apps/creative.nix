@@ -3,6 +3,6 @@
     krita
     godot_4
     libresprite
-    (blender.override { cudaSupport = true; })
+    blender
   ];
 }

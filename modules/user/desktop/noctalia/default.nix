@@ -7,6 +7,8 @@
     inputs.noctalia.packages.${pkgs.system}.default
   ];
 
+  # xdg.configFile."noctalia/config.json".source = ./config.json;
+
   systemd.user.services.noctalia = {
     Unit = {
       Description = "Noctalia Desktop Shell";

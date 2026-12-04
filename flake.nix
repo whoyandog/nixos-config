@@ -35,45 +35,51 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    home-manager,
-    ...
-  } @ inputs: let
-    mkHost = hostName: userName:
-      nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = {inherit inputs hostName userName;};
-        modules = [
-          ./hosts/${hostName}/default.nix
-          inputs.stylix.nixosModules.stylix
-          home-manager.nixosModules.home-manager
-          {
-            nixpkgs.overlays = [
-              (final: prev: {
-                mpris-mqtt-adapter = final.callPackage ./pkgs/mpris-mqtt-adapter.nix {
-                  src = inputs.mpris-mqtt-adapter-src;
-                };
-                tg-ws-proxy = final.callPackage ./pkgs/tg-ws-proxy.nix {};
-              })
-            ];
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      ...
+    }@inputs:
+    let
+      mkHost =
+        hostName: userName:
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs hostName userName; };
+          modules = [
+            ./hosts/${hostName}/default.nix
+            inputs.stylix.nixosModules.stylix
+            home-manager.nixosModules.home-manager
+            {
+              nixpkgs.overlays = [
+                (final: prev: {
+                  mpris-mqtt-adapter = final.callPackage ./pkgs/mpris-mqtt-adapter.nix {
+                    src = inputs.mpris-mqtt-adapter-src;
+                  };
+                  tg-ws-proxy = final.callPackage ./pkgs/tg-ws-proxy.nix { };
+                })
+              ];
 
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.backupFileExtension = "backup";
-            home-manager.extraSpecialArgs = {inherit inputs hostName userName;};
-          }
-        ];
-      };
-  in {
-    nixosConfigurations = let
-      userName = "dmitry";
-      mkUserHost = hostName: mkHost hostName userName;
-    in {
-      pc = mkUserHost "pc";
-      tablet = mkUserHost "tablet";
-      server = mkUserHost "server";
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.backupFileExtension = "backup";
+              home-manager.extraSpecialArgs = { inherit inputs hostName userName; };
+            }
+          ];
+        };
+    in
+    {
+      nixosConfigurations =
+        let
+          userName = "dmitry";
+          mkUserHost = hostName: mkHost hostName userName;
+        in
+        {
+          pc = mkUserHost "pc";
+          tablet = mkUserHost "tablet";
+          server = mkUserHost "server";
+        };
     };
-  };
 }

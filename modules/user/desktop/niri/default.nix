@@ -5,11 +5,12 @@
 }: {
   xdg.configFile."niri/config.kdl".source = ./config.kdl;
 
-  home.packages = [
-    pkgs.playerctl
-    pkgs.mpv
-    pkgs.loupe
-    pkgs.xwayland-satellite
+  home.packages = with pkgs; [
+    playerctl
+    mpv
+    loupe
+    xwayland-satellite
+    adw-gtk3
   ];
 
   xdg.mimeApps = {
@@ -99,22 +100,22 @@
     };
   };
 
-  systemd.user.services.polkit-authentication-agent = {
-    Unit = {
-      Description = "Polkit authentication agent";
-      After = ["graphical-session.target"];
-      PartOf = ["graphical-session.target"];
-    };
+  # systemd.user.services.polkit-authentication-agent = {
+  #   Unit = {
+  #     Description = "Polkit authentication agent";
+  #     After = ["graphical-session.target"];
+  #     PartOf = ["graphical-session.target"];
+  #   };
 
-    Service = {
-      Type = "simple";
-      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-      Restart = "on-failure";
-      RestartSec = 2;
-    };
+  #   Service = {
+  #     Type = "simple";
+  #     ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+  #     Restart = "on-failure";
+  #     RestartSec = 2;
+  #   };
 
-    Install = {
-      WantedBy = ["graphical-session.target"];
-    };
-  };
+  #   Install = {
+  #     WantedBy = ["graphical-session.target"];
+  #   };
+  # };
 }

@@ -8,10 +8,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    stylix = {
-      url = "github:danth/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # stylix = {
+    #   url = "github:danth/stylix";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     noctalia = {
       url = "github:noctalia-dev/noctalia";
@@ -29,10 +29,10 @@
       flake = false;
     };
 
-    yandex-music = {
-      url = "github:whoyandog/yandex-music-app";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # yandex-music = {
+    #   url = "github:whoyandog/yandex-music-app";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 
   outputs =
@@ -50,7 +50,7 @@
           specialArgs = { inherit inputs hostName userName; };
           modules = [
             ./hosts/${hostName}/default.nix
-            inputs.stylix.nixosModules.stylix
+            # inputs.stylix.nixosModules.stylix
             home-manager.nixosModules.home-manager
             {
               nixpkgs.overlays = [

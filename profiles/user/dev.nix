@@ -11,7 +11,7 @@
     rustfmt
     rust-analyzer
     podman-compose
-    opencode
-    antigravity-cli
+    # opencode
+    # antigravity-cli
   ];
 }

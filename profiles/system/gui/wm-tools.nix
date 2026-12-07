@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
-    kitty
-    fuzzel
+    # kitty
+    # fuzzel
     wl-clipboard
     thunar
   ];

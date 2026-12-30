@@ -4,7 +4,7 @@
   ...
 }: let
   fake = "${pkgs.zapret}/share/zapret/files/fake";
-    discordList = pkgs.writeText "zapret-discord-list" ''
+  discordList = pkgs.writeText "zapret-discord-list" ''
     discord.com
     discordapp.com
     discordapp.net

@@ -3,8 +3,7 @@
   userName,
   hostName,
   ...
-}:
-{
+}: {
   imports = [
     ./hardware-configuration.nix
 

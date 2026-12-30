@@ -9,4 +9,3 @@
   hardware.i2c.enable = true;
   services.udev.packages = [pkgs.brightnessctl];
 }
-

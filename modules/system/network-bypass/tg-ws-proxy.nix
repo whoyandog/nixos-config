@@ -68,7 +68,11 @@ in {
             --host ${cfg.host} \
             --port ${toString cfg.port} \
             --secret "$SECRET" \
-            ${lib.concatMapStringsSep " " (dc: "--dc-ip ${dc}") cfg.dcIPs} \
+            ${
+            if cfg.dcIPs == []
+            then "--dc-ip"
+            else lib.concatMapStringsSep " " (dc: "--dc-ip ${lib.escapeShellArg dc}") cfg.dcIPs
+          } \
             ${lib.optionalString cfg.verbose "--verbose"}
         '';
 

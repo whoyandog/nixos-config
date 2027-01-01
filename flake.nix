@@ -29,6 +29,8 @@
       flake = false;
     };
 
+    nixpkgs-cups.url = "github:nixos/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
+
     # yandex-music = {
     #   url = "github:whoyandog/yandex-music-app";
     #   inputs.nixpkgs.follows = "nixpkgs";

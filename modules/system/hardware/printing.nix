@@ -1,10 +1,14 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: let
+  pkgsCups = inputs.nixpkgs-cups.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in {
   services.printing = {
     enable = true;
-    drivers = with pkgs; [
-      gutenprint
-      gutenprintBin
-    ];
+    package = pkgsCups.cups;
+    drivers = [pkgsCups.epson-escpr];
   };
 
   hardware.printers = {
@@ -14,9 +18,12 @@
         name = "Epson-TX210";
         location = "Home";
         deviceUri = "usb://EPSON/Stylus%20TX210?serial=4C41374B3039323182&interface=1";
-        model = "gutenprint.5.3://escp2-tx210/expert";
+        model = "epson-inkjet-printer-escpr/Epson-Stylus_TX210-epson-escpr-en.ppd";
         ppdOptions = {
-          ColorModel = "RGB";
+          PageSize = "A4";
+          PageRegion = "A4";
+          MediaType = "PLAIN_NORMAL"; 
+          Ink = "COLOR";
         };
       }
     ];
